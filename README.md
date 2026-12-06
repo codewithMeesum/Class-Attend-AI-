@@ -1,53 +1,62 @@
 <div align="center">ClassAttend AI
 Smarter Attendance. Simpler Management.
-An intelligent student attendance management system prototype built with Python, Streamlit, OCR, and computer vision.
+An academic prototype exploring student attendance management through ID-card OCR, computer vision, and a local SQLite database.
 <p>
-  <img src="https://img.shields.io/badge/Python-3.x-3776AB?logo=python&logoColor=white" alt="Python">
-  <img src="https://img.shields.io/badge/Streamlit-App-FF4B4B?logo=streamlit&logoColor=white" alt="Streamlit">
-  <img src="https://img.shields.io/badge/OpenCV-Computer%20Vision-5C3EE8?logo=opencv&logoColor=white" alt="OpenCV">
-  <img src="https://img.shields.io/badge/Database-SQLite-003B57?logo=sqlite&logoColor=white" alt="SQLite">
-  <img src="https://img.shields.io/badge/Project-Academic%20Prototype-0A7B83" alt="Academic prototype">
+  <a href="https://www.python.org/"><img src="https://img.shields.io/badge/Python-3.x-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python 3.x"></a>
+  <a href="https://streamlit.io/"><img src="https://img.shields.io/badge/Streamlit-App-FF4B4B?style=for-the-badge&logo=streamlit&logoColor=white" alt="Streamlit"></a>
+  <a href="https://opencv.org/"><img src="https://img.shields.io/badge/OpenCV-Computer%20Vision-5C3EE8?style=for-the-badge&logo=opencv&logoColor=white" alt="OpenCV"></a>
+  <a href="https://www.sqlite.org/"><img src="https://img.shields.io/badge/SQLite-Database-003B57?style=for-the-badge&logo=sqlite&logoColor=white" alt="SQLite"></a>
 </p>
-Overview · Features · How it works · Tech stack · Setup · Privacy
-</div>🧭 Overview
-ClassAttend AI explores how OCR and computer vision can support a more organized student-attendance workflow. It provides a Streamlit interface for student registration, ID-card text extraction, face-sample enrollment, and attendance record management.
+Overview · Features · Workflows · Technology · Installation · Discrete Structures · Privacy
+</div>Overview
+ClassAttend AI is a student-built attendance management prototype. It provides a Streamlit interface for registering students, extracting text from student ID-card images, enrolling face samples, and managing attendance records.
+
+The project explores two identification approaches:
+- ID-card OCR: extracts text from an ID-card image to help identify a registered student.
+- Face recognition: uses OpenCV face processing and the traditional Local Binary Patterns Histograms (LBPH) method to compare a captured face with enrolled samples.
 [!IMPORTANT]
-This is an academic prototype, not a validated production attendance system. Face-recognition performance has not been established as a general accuracy figure. The LBPH threshold is provisional, and the system does not include liveness detection.
+Research and academic prototype — not a production-ready biometric system. Face-recognition performance has not been established as a general accuracy figure. The LBPH threshold is provisional, and liveness detection is not implemented. Human review should remain part of attendance decisions.
 
-✨ Features
-Feature	What it does
-🪪 ID-card OCR	Uses RapidOCR to extract text, including registration numbers, from ID-card images.
-👤 Face enrollment and recognition	Uses OpenCV face processing and the traditional LBPH algorithm with enrolled face samples.
-📋 Attendance management	Stores student and attendance records in a local SQLite database.
-🖥️ Streamlit interface	Provides an interactive web-based interface for using the application.
+Features
+Feature	Description
+Student registration	Maintains student details in a local SQLite database.
+ID-card text extraction	Uses RapidOCR to extract text, including registration numbers, from ID-card images.
+Face enrollment	Stores face-reference samples for registered students.
+Face comparison	Uses OpenCV's LBPH implementation to compare a face with enrolled samples.
+Attendance records	Stores attendance information in SQLite.
+Streamlit interface	Provides a browser-based interface for interacting with the application.
 
 
-🔄 How it works
-The project has two identification approaches. The diagrams below describe the intended processing paths at a high level.
+Workflows
+The diagrams below show the high-level processing paths. Exact screens and confirmation steps depend on the version of the application being run.
 1. ID-card OCR workflow
 ```mermaid
 flowchart TD
     A([Start]) --> B[Provide student ID-card image]
     B --> C[RapidOCR extracts text]
-    C --> D[Read registration number]
-    D --> E[Match with registered student]
-    E --> F[Continue attendance workflow]
-    F --> G[(Store attendance in SQLite)]
+    C --> D[Identify registration number]
+    D --> E[Match against registered students]
+    E --> F[Review matched student]
+    F --> G[(Save attendance record in SQLite)]
 ```
-2. Face workflow
+2. Face-recognition workflow
 ```mermaid
 flowchart TD
     A([Start]) --> B[Capture or provide face image]
-    B --> C[OpenCV face processing]
+    B --> C[OpenCV detects face]
     C --> D[Compare with enrolled face samples]
-    D --> E[LBPH recognition result]
-    E --> F[Human verification in demonstrated workflow]
-    F --> G[(Attendance record in SQLite)]
+    D --> E[LBPH returns a distance value]
+    E --> F[Review and verify the result]
+    F --> G[(Save attendance record in SQLite)]
 ```
 <details>
-<summary><strong>What does LBPH mean?</strong></summary>LBPH stands for Local Binary Patterns Histograms. It is a traditional face-recognition technique supported by OpenCV. Its comparison output is a distance value, not a probability or an accuracy percentage. A lower distance indicates a closer match. The threshold used by this prototype is provisional and requires testing and calibration.
-</details>🧰 Technology stack
-Technology	Role in the project
+  <summary><strong>What is LBPH?</strong></summary>  LBPH stands for Local Binary Patterns Histograms. It is a traditional face-recognition technique available through OpenCV.
+- It produces a distance value, not a probability or an accuracy percentage.
+- A lower distance indicates a closer match.
+- The threshold used in this prototype is provisional and needs evaluation with suitable test data.
+- LBPH is not a deep-learning neural network.
+</details>Technology stack
+Technology	Purpose
 Python	Main programming language
 Streamlit	Application interface
 RapidOCR	Text extraction from ID-card images
@@ -57,7 +66,7 @@ SQLite	Local relational database
 NumPy	Numerical and array operations
 
 
-🗂️ Project structure
+Project structure
 ClassAttend-AI/
 ├── app.py
 ├── database.py
@@ -69,43 +78,47 @@ ClassAttend-AI/
 ├── run.bat
 ├── models/
 │   └── haarcascade_frontalface_default.xml
-└── data/                         # Local/private; ignored by Git
+└── data/                              # Local/private; excluded from Git
     ├── classattend.db
     ├── student_ids/
     └── face_references/
-The exact contents of models/ may vary. Keep the Haar Cascade XML file required by the application in the repository. Do not commit private face samples, trained models containing enrolled identities, student images, or other biometric data.
-🚀 Getting started
-Requirements
-- Windows, macOS, or Linux
-- A Python version compatible with the packages listed in requirements.txt
-- Git (for cloning the repository)
+The data/ directory is created and used locally. It should not be committed to the repository. Keep the Haar Cascade XML file required by the application in models/. Do not publish student images, face samples, private databases, or trained models containing enrolled identities.
+Getting started
+Prerequisites
+- Python installed on your computer
+- Git, if you plan to clone the repository
+- A Python version compatible with the packages in requirements.txt
 1. Clone the repository
-git clone <YOUR_GITHUB_REPOSITORY_URL>
+Replace the placeholder with your repository URL:
+git clone https://github.com/YOUR-USERNAME/ClassAttend-AI.git
 cd ClassAttend-AI
-If you are setting up from your existing local project folder, skip this step.
+If you already have the project folder on your computer, open that folder and skip this step.
 2. Create a virtual environment
-Windows PowerShell
+Windows — PowerShell
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
-Windows Command Prompt
+Windows — Command Prompt
 python -m venv .venv
 .venv\Scripts\activate.bat
+macOS / Linux
+python3 -m venv .venv
+source .venv/bin/activate
 3. Install dependencies
 python -m pip install --upgrade pip
 pip install -r requirements.txt
-4. Launch the application
+4. Run the application
 streamlit run app.py
-On Windows, you can also use the supplied run.bat file if it is configured for the project's virtual environment.
+Streamlit will display a local URL in the terminal. Open that URL in your browser. On Windows, you may also use run.bat if it is configured for your local environment.
 <details>
-<summary><strong>Quick command reference</strong></summary>Task	Command
-Create environment	python -m venv .venv
-Activate (PowerShell)	\.venv\Scripts\Activate.ps1
-Install packages	pip install -r requirements.txt
-Start application	streamlit run app.py
+  <summary><strong>Quick command reference</strong></summary>Task	Windows PowerShell	macOS / Linux
+Create environment	python -m venv .venv	python3 -m venv .venv
+Activate environment	.\.venv\Scripts\Activate.ps1	source .venv/bin/activate
+Install dependencies	pip install -r requirements.txt	pip install -r requirements.txt
+Run application	streamlit run app.py	streamlit run app.py
 
 
-</details>📐 Discrete Structures connection
-ClassAttend AI provides a practical scenario for modeling concepts from Discrete Structures. These are mathematical models of the application's data and workflow.
+</details>Discrete Structures
+ClassAttend AI offers a practical scenario for modeling concepts from Discrete Structures. The following diagram and table describe mathematical models of the application's data and workflow; they do not imply that each concept is implemented as a separate software module.
 ```mermaid
 flowchart LR
     S[Set of students] --> R[Attendance relation]
@@ -115,46 +128,46 @@ flowchart LR
     M[Set of methods] --> F
     L[Conditional logic] --> D[Verification decisions]
 ```
-Concept	How it models the project
-Sets	Students, class sessions, and verification methods
-Cartesian product	Possible student-session pairs, represented by S × C
-Relations	Recorded present-attendance pairs between students and sessions
-Functions	Mapping each attendance record to its verification method
-Logic	Conditions used in matching and confirmation steps
-Graph theory	A bipartite model connecting student vertices to session vertices
-Complexity analysis	Student lookup by linear search has worst-case time complexity O(n)
+Concept	Mathematical model in the project
+Sets	Registered students, class sessions, and verification methods.
+Cartesian product	Possible student-session pairs, represented by S × C.
+Relations	Recorded present-attendance pairs between students and sessions.
+Functions	Mapping an attendance record to its verification method.
+Logic	Conditions used during student matching and verification.
+Graph theory	A bipartite graph model connecting student vertices to session vertices.
+Complexity analysis	A linear search through student records has worst-case time complexity O(n).
 
 
 [!NOTE]
-The present-attendance relation represents recorded present entries. The application should not be described as automatically generating absent records unless that functionality is implemented.
+The attendance relation represents recorded present entries. Do not describe the current system as automatically generating absent records unless that feature has been implemented and tested.
 
-🔐 Privacy & responsible use
-The application may create or use local files containing:
-- SQLite database records
-- Student ID-card images and registration details
+Privacy and responsible use
+This application may process sensitive information, including:
+- Student names and registration details
+- Student ID-card images
 - Face-reference images and enrollment samples
-- Trained face-recognition data
-Keep these files private and local. The .gitignore file is intended to exclude the data/ directory and other sensitive files from Git.
-- Never upload real student ID cards, registration details, face images, biometric samples, database files, API keys, or personal information to a public GitHub repository.
-- Use fictional test records and synthetic/sample images when sharing demonstrations.
+- Local SQLite database records
+- Face-recognition model data
+Keep all real student and biometric data private. The repository's .gitignore should exclude the local data/ directory and other sensitive files.
+- Never commit real student ID cards, registration details, face images, biometric samples, database files, credentials, or personal information to a public repository.
+- Use fictional records and sample images for demonstrations.
 - Obtain informed consent before collecting or processing face images.
-- Restrict access to biometric data and delete test data when it is no longer needed.
-- Do not use this prototype as the sole basis for consequential attendance decisions.
+- Limit access to biometric data and delete test data when it is no longer needed.
+- Do not rely on this prototype as the sole basis for consequential attendance decisions.
 <details>
-<summary><strong>Already pushed private data to GitHub?</strong></summary>Adding a file to .gitignore does not remove it from previous commits. Stop and remove exposed private data from the repository history before making the repository public. If real biometric or identity data was exposed, treat it as compromised and notify affected people as appropriate.
-</details>⚠️ Current limitations
-- Face recognition needs broader evaluation with multiple consenting participants and unknown faces.
+  <summary><strong>What if private data was already pushed to GitHub?</strong></summary>  Adding a file to .gitignore does not remove it from previous commits. If private data has already been pushed, remove it from the repository history before making the repository public. Treat exposed identity or biometric data as compromised and take appropriate steps to protect affected people.
+</details>Current limitations
+- Face recognition has not been broadly validated across multiple consenting participants and unknown faces.
 - The LBPH threshold is provisional; it is not an accuracy percentage or probability.
-- LBPH is a traditional method, not a deep-learning neural network.
+- LBPH is a traditional recognition method, not a deep-learning model.
 - Liveness detection is not implemented.
-- Recognition should be subject to human/teacher verification in the demonstrated workflow.
-🤝 Contributing
-Suggestions and improvements are welcome. Before submitting changes, please ensure that no private student information, database files, or biometric data are included.
-👥 Contributors
-Add the project team members and their contributions here.
-📄 License
-No license has been specified yet. Until a license is added, normal copyright applies and others do not automatically receive permission to reuse this code.
-<div align="center">ClassAttend AI · Academic project prototype
-
-<sub>Built with Python, Streamlit, OCR, OpenCV, and SQLite.</sub>
+- Recognition results require human review before consequential attendance decisions.
+Contributing
+Suggestions and improvements are welcome. Before opening a pull request, check that your changes do not include private student information, local database files, face samples, or other sensitive data.
+Contributors
+Add each team member's name and contribution here.
+License
+No license has been specified for this project. Until a license is added, the code remains protected by default copyright rules; others do not automatically receive permission to reuse, modify, or distribute it.
+<div align="center">ClassAttend AI
+<sub>An academic project prototype built with Python, Streamlit, OCR, OpenCV, and SQLite.</sub>
 </div>
