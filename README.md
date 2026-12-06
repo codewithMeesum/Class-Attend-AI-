@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="assets/banner.svg" alt="ClassAttend AI — Smarter Attendance. Simpler Management." width="100%">
+<img src="assets/banner.svg" alt="ClassAttend AI: Smarter Attendance. Simpler Management." width="100%">
 
 <br>
 
@@ -11,59 +11,62 @@
 ![Status](https://img.shields.io/badge/Status-Academic%20Prototype-1fb5c9?style=for-the-badge)
 ![Course](https://img.shields.io/badge/Course-Discrete%20Structures-12284c?style=for-the-badge)
 
-**[✨ Overview](#-overview) · [🚀 Features](#-features) · [🔄 How it works](#-how-it-works) · [🧰 Tech stack](#-tech-stack) · [📦 Install](#-getting-started) · [📐 Discrete Structures](#-discrete-structures) · [🔒 Privacy](#-privacy--responsible-use)**
+**[Overview](#overview) · [Features](#features) · [How it works](#how-it-works) · [Tech stack](#tech-stack) · [Getting started](#getting-started) · [Discrete Structures](#discrete-structures) · [Privacy](#privacy-and-responsible-use) · [Roadmap](#limitations-and-roadmap)**
 
 </div>
 
-<img src="assets/divider.svg" width="100%" alt="">
+<img src="assets/stats.svg" width="100%" alt="At a glance: 2 identification routes, 3 conditions for face attendance, 1 teacher confirmation, local SQLite storage">
 
-## ✨ Overview
+## Overview
 
-**ClassAttend AI** is a student-built attendance prototype. Instead of calling out names, a teacher can identify a student in **two ways** and save the result in a local database:
+**ClassAttend AI** is an attendance management prototype built by students at the **University of Baltistan, Skardu** for the **Discrete Structures** course. It replaces slow manual roll calls with a simple browser interface where a teacher can identify a student, review the result and save the attendance record in a local database.
 
-| 🪪 Route A — ID-card OCR | 🙂 Route B — Face recognition |
-|:--|:--|
-| Reads text (like the registration number) from a photo of the student's ID card using **RapidOCR**. | Compares a captured face with enrolled samples using **OpenCV + LBPH**. |
-| Matches the number against registered students. | Returns a *distance score* for the closest enrolled face. |
+The project offers **two ways to identify a student**:
 
-In both routes the **teacher reviews and confirms** before anything is saved to **SQLite**.
+- 🪪 **ID card OCR:** reads text, such as the registration number, from a photo of the student's ID card using **RapidOCR**, then matches it against registered students.
+- 🙂 **Face recognition:** detects a face with **OpenCV** and compares it with enrolled samples using the traditional **LBPH** method.
+
+In both routes, the **teacher reviews and confirms** the match before anything is saved to **SQLite**.
 
 > [!IMPORTANT]
-> **Research and academic prototype, not a production biometric system.**
-> Face-recognition performance has not been established as a general accuracy figure, the LBPH threshold is provisional, and liveness detection is not implemented. Human review stays part of every attendance decision.
+> **This is a research and academic prototype, not a production biometric system.** Face recognition performance has not been established as a general accuracy figure, the LBPH threshold is provisional, and liveness detection is not implemented. Human review must remain part of every attendance decision.
 
 <img src="assets/divider.svg" width="100%" alt="">
 
-## 🚀 Features
+## Features
+
+The application focuses on the essentials of attendance management and keeps every record organized and easy to check.
 
 | | Feature | What it does |
 |:-:|:--|:--|
-| 🧑‍🎓 | **Student registration** | Keeps student details in a local SQLite database. |
-| 🪪 | **ID-card text extraction** | RapidOCR pulls text, including registration numbers, from ID-card images. |
-| 📸 | **Face enrollment** | Stores face-reference samples for registered students. |
-| 🔍 | **Face comparison** | OpenCV's LBPH compares a face against enrolled samples. |
-| ✅ | **Attendance records** | Saves student, session, time, method and status in SQLite. |
-| 🛡️ | **No duplicates** | A unique `(student_id, session_date, session_name)` constraint blocks double entries. |
-| 🌐 | **Streamlit interface** | Browser-based UI, no front-end setup needed. |
+| 🧑‍🎓 | **Student registration** | Stores student details in a local SQLite database. |
+| 🪪 | **ID card text extraction** | Uses RapidOCR to read text, including registration numbers, from ID card images. |
+| 📸 | **Face enrollment** | Saves face reference samples for registered students. |
+| 🔍 | **Face comparison** | Uses OpenCV's LBPH implementation to compare a face with enrolled samples. |
+| ✅ | **Attendance records** | Saves the student, session, time, method and status. |
+| 🛡️ | **Duplicate protection** | A unique rule on `student_id`, `session_date` and `session_name` blocks double entries. |
+| 🌐 | **Streamlit interface** | Runs in the browser with no front end setup. |
 
 <img src="assets/divider.svg" width="100%" alt="">
 
-## 🔄 How it works
+## How it works
+
+Every attendance entry follows one of two routes. Both end with the same two steps: the **teacher confirms** the candidate, and the record is **saved in SQLite**.
 
 <div align="center">
-  <img src="assets/pipeline.svg" alt="Animated diagram: Route A (ID card → RapidOCR → registration number → find student → teacher confirms → SQLite) and Route B (face capture → Haar Cascade → LBPH → candidate → teacher confirms → SQLite)" width="100%">
+  <img src="assets/pipeline.svg" alt="Animated diagram of both routes. Route A: ID card image, RapidOCR, registration number, find student, teacher confirms, SQLite. Route B: face capture, Haar Cascade, OpenCV LBPH, candidate, teacher confirms, SQLite." width="100%">
 </div>
 
 <details>
-<summary><b>🖱️ Click to expand: interactive flowcharts</b></summary>
+<summary><b>View the detailed flowcharts</b></summary>
 
 <br>
 
-**ID-card OCR workflow**
+**Route A: ID card OCR**
 
 ```mermaid
 flowchart TD
-    A([Start]) --> B[Provide student ID-card image]
+    A([Start]) --> B[Provide student ID card image]
     B --> C[RapidOCR extracts text]
     C --> D[Identify registration number]
     D --> E[Match against registered students]
@@ -73,7 +76,7 @@ flowchart TD
     style G fill:#16a34a,color:#fff
 ```
 
-**Face-recognition workflow**
+**Route B: face recognition**
 
 ```mermaid
 flowchart TD
@@ -87,44 +90,48 @@ flowchart TD
     style G fill:#16a34a,color:#fff
 ```
 
-Exact screens and confirmation steps depend on the version you run.
+The exact screens and confirmation steps depend on the version of the application you run.
 
 </details>
 
 <details>
-<summary><b>🧠 What is LBPH?</b></summary>
+<summary><b>What is LBPH?</b></summary>
 
 <br>
 
-**LBPH** = *Local Binary Patterns Histograms*, a traditional face-recognition method built into OpenCV. It compares **texture patterns** in face images.
+**LBPH** stands for **Local Binary Patterns Histograms**. It is a traditional face recognition technique available in OpenCV, and it works by comparing **texture patterns** in face images.
 
-- 📏 It outputs a **distance value**, not a probability or accuracy percentage.
-- ⬇️ **Lower distance = closer match.**
-- 🎚️ The threshold used here is **provisional** and still needs testing with proper data.
-- 🚫 It is **not** a deep-learning neural network.
+- It returns a **distance value**, not a probability or an accuracy percentage.
+- A **lower distance** means a **closer match**.
+- The threshold used in this prototype is **provisional** and still needs evaluation with suitable test data.
+- LBPH is **not** a deep learning neural network.
 
 </details>
 
 <img src="assets/divider.svg" width="100%" alt="">
 
-## 🧰 Tech stack
+## Tech stack
+
+The prototype is written in **Python** and relies on a small set of well known libraries.
 
 | Technology | Purpose |
 |:--|:--|
 | 🐍 **Python** | Main programming language |
 | 🎈 **Streamlit** | Application interface |
-| 🔤 **RapidOCR** | Extracts registration text from ID-card images |
-| 👁️ **OpenCV** | Image processing, face detection, LBPH support |
+| 🔤 **RapidOCR** | Extracts registration text from ID card images |
+| 👁️ **OpenCV** | Image processing, face detection and LBPH support |
 | 🧭 **Haar Cascade** | Detects face regions in images |
 | 🧬 **LBPH** | Matches faces by comparing texture patterns |
 | 🗄️ **SQLite** | Local relational database |
 | 🔢 **NumPy** | Numerical and array operations on images |
 
-### 🗄️ Data model
+### Data model
+
+Two tables hold everything. A student can have many attendance records, and the unique rule keeps each student to one record per class session.
 
 ```mermaid
 erDiagram
-    STUDENTS ||--o{ ATTENDANCE : "has"
+    STUDENTS ||--o{ ATTENDANCE : has
     STUDENTS {
         int student_id PK
         string full_name
@@ -144,91 +151,98 @@ erDiagram
     }
 ```
 
-> `UNIQUE (student_id, session_date, session_name)` prevents duplicate attendance for the same class session.
-
 <img src="assets/divider.svg" width="100%" alt="">
 
-## 📦 Getting started
+## Getting started
 
-**Prerequisites:** Python (compatible with `requirements.txt`) and Git if you plan to clone.
+You only need **Python** (a version compatible with `requirements.txt`) and **Git** if you plan to clone the repository. Follow the four steps below.
 
-**1️⃣ Clone** *(replace the placeholder with your repo URL)*
+### 1. Clone the repository
+
+Replace the placeholder with your own repository URL. If you already have the project folder, open it and skip this step.
 
 ```bash
 git clone https://github.com/YOUR-USERNAME/ClassAttend-AI.git
 cd ClassAttend-AI
 ```
 
-**2️⃣ Create and activate a virtual environment**
+### 2. Create a virtual environment
+
+Choose the tab that matches your system.
 
 <details open>
-<summary><b>🪟 Windows (PowerShell)</b></summary>
+<summary><b>Windows (PowerShell)</b></summary>
 
 ```powershell
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
 ```
+
 </details>
 
 <details>
-<summary><b>🪟 Windows (Command Prompt)</b></summary>
+<summary><b>Windows (Command Prompt)</b></summary>
 
 ```bat
 python -m venv .venv
 .venv\Scripts\activate.bat
 ```
+
 </details>
 
 <details>
-<summary><b>🍎🐧 macOS / Linux</b></summary>
+<summary><b>macOS and Linux</b></summary>
 
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate
 ```
+
 </details>
 
-**3️⃣ Install dependencies**
+### 3. Install dependencies
 
 ```bash
 python -m pip install --upgrade pip
 pip install -r requirements.txt
 ```
 
-**4️⃣ Run the app**
+### 4. Run the application
 
 ```bash
 streamlit run app.py
 ```
 
-Streamlit prints a local URL in the terminal; open it in your browser. On Windows you can also use `run.bat` if it's configured for your setup.
+Streamlit prints a local URL in the terminal. **Open it in your browser** to use the app. On Windows you can also use `run.bat` if it is configured for your environment.
 
-### 📁 Project structure
+### Project structure
 
 ```text
 ClassAttend-AI/
 ├── app.py                  # Streamlit interface
-├── database.py             # SQLite students + attendance
+├── database.py             # SQLite students and attendance
 ├── id_card_reader.py       # RapidOCR text extraction
-├── face_recognition.py     # Haar Cascade + LBPH
+├── face_recognition.py     # Haar Cascade and LBPH
 ├── requirements.txt
 ├── run.bat
 ├── README.md
 ├── .gitignore
-├── assets/                 # README banner & animations
+├── assets/                 # README banner and animations
 ├── models/
 │   └── haarcascade_frontalface_default.xml
-└── data/                   # 🔒 local/private, excluded from Git
+└── data/                   # Local and private, excluded from Git
     ├── classattend.db
     ├── student_ids/
     └── face_references/
 ```
 
+The `data/` folder is created and used **locally only**. Keep the Haar Cascade file in `models/`, and never publish student images, face samples, private databases or trained models that contain enrolled identities.
+
 <img src="assets/divider.svg" width="100%" alt="">
 
-## 📐 Discrete Structures
+## Discrete Structures
 
-ClassAttend AI is a practical playground for **Discrete Structures**. The concepts below are *mathematical models* of the app's data and workflow, not separate software modules.
+ClassAttend AI is a practical scenario for applying **Discrete Structures**. The concepts below are **mathematical models** of the application's data and workflow. They do not mean that each concept exists as a separate software module.
 
 ```mermaid
 flowchart LR
@@ -243,19 +257,19 @@ flowchart LR
 | Concept | Model in the project |
 |:--|:--|
 | **Sets** | Registered students $S$, class sessions $C$, and verification methods $M = \{\text{OCR}, \text{Face Recognition}\}$. |
-| **Cartesian product** | All possible student–session pairs: $S \times C$. |
-| **Relations** | Recorded *present* pairs: $R_P \subseteq S \times C$. |
-| **Functions** | Each attendance record maps to its method: $v : A \to M$. |
-| **Logic** | Face attendance requires $P \land Q \land R$ (see below). |
-| **Graph theory** | A bipartite graph $G = (S \cup C,\ R_P)$ connecting students to sessions. |
-| **Complexity** | Linear search through student records is $O(n)$ in the worst case. |
+| **Cartesian product** | All possible student and session pairs, written $S \times C$. |
+| **Relations** | The recorded present pairs, written $R_P \subseteq S \times C$. |
+| **Functions** | Each attendance record maps to its method, written $v : A \to M$. |
+| **Logic** | Face attendance requires $P \land Q \land R$. |
+| **Graph theory** | A bipartite graph $G = (S \cup C,\ R_P)$ connects student vertices to session vertices. |
+| **Complexity analysis** | A linear search through student records takes $O(n)$ time in the worst case. Indexing `reg_no` could speed it up. |
 
 <details>
-<summary><b>🧮 Worked example: Cartesian product</b></summary>
+<summary><b>Example: Cartesian product</b></summary>
 
 <br>
 
-With $S = \{\text{Ali}, \text{Bilal}\}$ and $C = \{\text{Monday}, \text{Tuesday}\}$:
+Take $S = \{\text{Ali}, \text{Bilal}\}$ and $C = \{\text{Monday}, \text{Tuesday}\}$. Every possible pairing looks like this:
 
 | $S \times C$ | Monday | Tuesday |
 |:--|:--|:--|
@@ -269,11 +283,11 @@ These are **four possible combinations, not four attendance records.**
 </details>
 
 <details>
-<summary><b>🕸️ Worked example: Bipartite graph</b></summary>
+<summary><b>Example: bipartite graph</b></summary>
 
 <br>
 
-Each edge is one recorded *present* pair. This is an illustration, not prototype test data.
+Each edge represents one **recorded present pair**. This graph is only an illustration and is not prototype test data.
 
 ```mermaid
 graph LR
@@ -292,82 +306,90 @@ graph LR
 </details>
 
 <details>
-<summary><b>🧠 Worked example: Logic</b></summary>
+<summary><b>Example: logic</b></summary>
 
 <br>
 
-Face attendance is saved only when **all three** conditions hold:
+Face attendance is saved only when **all three conditions** are true:
 
 $$P \land Q \land R$$
 
 | Symbol | Condition |
 |:-:|:--|
-| $P$ | Student is registered |
-| $Q$ | LBPH distance meets the threshold |
-| $R$ | Teacher confirms |
+| $P$ | The student is registered |
+| $Q$ | The LBPH distance meets the threshold |
+| $R$ | The teacher confirms |
+
+An LBPH distance is a **score**, not a probability, so the project has no separate probability module.
 
 </details>
 
 > [!NOTE]
-> The attendance relation $R_P$ contains **recorded present entries only**. The system does **not** automatically generate absent records.
+> The attendance relation $R_P$ holds **recorded present entries only**. The system does **not** automatically create absent records.
 
 <img src="assets/divider.svg" width="100%" alt="">
 
-## 🔒 Privacy & responsible use
+## Privacy and responsible use
 
-This app can handle sensitive data: **student names, registration details, ID-card images, face samples, SQLite records and face-model data.**
+This application can process **sensitive information**, so handle it with care. That includes student names and registration details, ID card images, face reference images and enrollment samples, local SQLite records, and face recognition model data.
 
-- 🚫 Never commit real ID cards, registration details, face images, biometric samples, databases or credentials to a public repo.
-- 🎭 Use **fictional records and sample images** for demos.
-- 🤝 Get **informed consent** before collecting or processing face images.
-- 🔐 Limit access to biometric data and delete test data when finished.
-- 👩‍🏫 Never use this prototype as the sole basis for consequential attendance decisions.
+Please follow these rules:
+
+- **Never commit** real ID cards, registration details, face images, biometric samples, database files, credentials or personal information to a public repository.
+- Use **fictional records and sample images** for demonstrations.
+- Get **informed consent** before collecting or processing face images.
+- **Limit access** to biometric data and delete test data when you no longer need it.
+- Never rely on this prototype as the **only basis** for consequential attendance decisions.
+
+Make sure your `.gitignore` excludes the local `data/` folder and any other sensitive files.
 
 <details>
-<summary><b>⚠️ What if private data was already pushed to GitHub?</b></summary>
+<summary><b>What if private data was already pushed to GitHub?</b></summary>
 
 <br>
 
-Adding a file to `.gitignore` does **not** remove it from earlier commits. Remove it from the repository history **before** making the repo public, and treat exposed identity or biometric data as compromised.
+Adding a file to `.gitignore` does **not** remove it from earlier commits. If private data has already been pushed, **remove it from the repository history before making the repository public**. Treat any exposed identity or biometric data as compromised and take steps to protect the people affected.
 
 </details>
 
 <img src="assets/divider.svg" width="100%" alt="">
 
-## 🚧 Limitations & roadmap
+## Limitations and roadmap
+
+ClassAttend AI is an early prototype, and being clear about its limits is part of the project.
 
 **Current limitations**
 
-- Face recognition has **not** been validated across multiple consenting participants or unknown faces (only one student enrolled so far).
-- The LBPH threshold is **provisional**: a distance score, not an accuracy percentage.
-- LBPH is a traditional method, not deep learning.
-- **No liveness detection**, so photos could potentially fool it.
-- Results always need **teacher confirmation**.
+- Only **one student** has been enrolled so far, so face recognition has not been validated across multiple consenting participants or unknown faces.
+- The **LBPH threshold is provisional**. It is a distance score, not an accuracy percentage or probability.
+- LBPH is a **traditional method**, not a deep learning model.
+- **Liveness detection is not implemented.**
+- Every result needs **teacher confirmation** before it is saved.
 
 **Next steps**
 
 - [ ] Enroll more consenting volunteers
-- [ ] Test unknown faces and varied lighting
-- [ ] Track missed and incorrect matches, then document measured results
-- [ ] Index `reg_no` to speed up lookups
+- [ ] Test unknown faces and varied lighting conditions
+- [ ] Track missed and incorrect matches, then document the measured results
+- [ ] Index `reg_no` to speed up student lookups
 - [ ] Explore liveness detection
 
 <img src="assets/divider.svg" width="100%" alt="">
 
-## 🤝 Contributing
+## Contributing
 
-Suggestions and improvements are welcome. Before opening a pull request, make sure your changes contain **no** private student info, local database files, face samples or other sensitive data.
+Suggestions and improvements are welcome. Before opening a pull request, check that your changes contain **no** private student information, local database files, face samples or other sensitive data.
 
-## 👥 Contributors
+## Contributors
 
 | Name | Contribution |
 |:--|:--|
-| *Add name* | *Add contribution* |
+| *Add a team member* | *Add their contribution* |
 
-## 📄 License
+## License
 
-No license is specified yet. Until one is added, the code stays under default copyright: others have no automatic permission to reuse, modify or distribute it.
+No license has been specified for this project yet. Until one is added, the code is protected by default copyright rules, and others do not automatically receive permission to reuse, modify or distribute it.
 
 <br>
 
-<img src="assets/footer.svg" width="100%" alt="ClassAttend AI · Discrete Structures · University of Baltistan, Skardu">
+<img src="assets/footer.svg" width="100%" alt="ClassAttend AI, Discrete Structures, University of Baltistan, Skardu">
