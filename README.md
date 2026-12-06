@@ -1,6 +1,10 @@
 <div align="center">
 
-<img src="assets/banner.svg" alt="ClassAttend AI: Smarter Attendance. Simpler Management." width="100%">
+# 🎓 ClassAttend AI
+
+### Smarter Attendance. Simpler Management.
+
+An academic prototype that explores student attendance through **ID card OCR**, **computer vision** and a **local SQLite database**.
 
 <br>
 
@@ -15,7 +19,8 @@
 
 </div>
 
-<img src="assets/stats.svg" width="100%" alt="At a glance: 2 identification routes, 3 conditions for face attendance, 1 teacher confirmation, local SQLite storage">
+| **2** identification routes | **3** conditions for face attendance | **1** teacher confirmation | **Local** SQLite storage |
+|:-:|:-:|:-:|:-:|
 
 ## Overview
 
@@ -31,7 +36,7 @@ In both routes, the **teacher reviews and confirms** the match before anything i
 > [!IMPORTANT]
 > **This is a research and academic prototype, not a production biometric system.** Face recognition performance has not been established as a general accuracy figure, the LBPH threshold is provisional, and liveness detection is not implemented. Human review must remain part of every attendance decision.
 
-<img src="assets/divider.svg" width="100%" alt="">
+---
 
 ## Features
 
@@ -47,20 +52,11 @@ The application focuses on the essentials of attendance management and keeps eve
 | 🛡️ | **Duplicate protection** | A unique rule on `student_id`, `session_date` and `session_name` blocks double entries. |
 | 🌐 | **Streamlit interface** | Runs in the browser with no front end setup. |
 
-<img src="assets/divider.svg" width="100%" alt="">
+---
 
 ## How it works
 
 Every attendance entry follows one of two routes. Both end with the same two steps: the **teacher confirms** the candidate, and the record is **saved in SQLite**.
-
-<div align="center">
-  <img src="assets/pipeline.svg" alt="Animated diagram of both routes. Route A: ID card image, RapidOCR, registration number, find student, teacher confirms, SQLite. Route B: face capture, Haar Cascade, OpenCV LBPH, candidate, teacher confirms, SQLite." width="100%">
-</div>
-
-<details>
-<summary><b>View the detailed flowcharts</b></summary>
-
-<br>
 
 **Route A: ID card OCR**
 
@@ -92,7 +88,6 @@ flowchart TD
 
 The exact screens and confirmation steps depend on the version of the application you run.
 
-</details>
 
 <details>
 <summary><b>What is LBPH?</b></summary>
@@ -108,7 +103,7 @@ The exact screens and confirmation steps depend on the version of the applicatio
 
 </details>
 
-<img src="assets/divider.svg" width="100%" alt="">
+---
 
 ## Tech stack
 
@@ -151,7 +146,7 @@ erDiagram
     }
 ```
 
-<img src="assets/divider.svg" width="100%" alt="">
+---
 
 ## Getting started
 
@@ -227,7 +222,6 @@ ClassAttend-AI/
 ├── run.bat
 ├── README.md
 ├── .gitignore
-├── assets/                 # README banner and animations
 ├── models/
 │   └── haarcascade_frontalface_default.xml
 └── data/                   # Local and private, excluded from Git
@@ -238,7 +232,7 @@ ClassAttend-AI/
 
 The `data/` folder is created and used **locally only**. Keep the Haar Cascade file in `models/`, and never publish student images, face samples, private databases or trained models that contain enrolled identities.
 
-<img src="assets/divider.svg" width="100%" alt="">
+---
 
 ## Discrete Structures
 
@@ -327,7 +321,7 @@ An LBPH distance is a **score**, not a probability, so the project has no separa
 > [!NOTE]
 > The attendance relation $R_P$ holds **recorded present entries only**. The system does **not** automatically create absent records.
 
-<img src="assets/divider.svg" width="100%" alt="">
+---
 
 ## Privacy and responsible use
 
@@ -352,7 +346,7 @@ Adding a file to `.gitignore` does **not** remove it from earlier commits. If pr
 
 </details>
 
-<img src="assets/divider.svg" width="100%" alt="">
+---
 
 ## Limitations and roadmap
 
@@ -374,7 +368,7 @@ ClassAttend AI is an early prototype, and being clear about its limits is part o
 - [ ] Index `reg_no` to speed up student lookups
 - [ ] Explore liveness detection
 
-<img src="assets/divider.svg" width="100%" alt="">
+---
 
 ## Contributing
 
@@ -384,12 +378,14 @@ Suggestions and improvements are welcome. Before opening a pull request, check t
 
 | Name | Contribution |
 |:--|:--|
-| *Add a team member* | *Add their contribution* |
+| **Kamran** | Team member, worked together on the whole project |
 
 ## License
 
 No license has been specified for this project yet. Until one is added, the code is protected by default copyright rules, and others do not automatically receive permission to reuse, modify or distribute it.
 
-<br>
+<div align="center">
 
-<img src="assets/footer.svg" width="100%" alt="ClassAttend AI, Discrete Structures, University of Baltistan, Skardu">
+**ClassAttend AI** · Discrete Structures · University of Baltistan, Skardu
+
+</div>
